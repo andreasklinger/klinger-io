@@ -88,6 +88,10 @@ const PostPage: NextPage<PostPageProps> = ({ post }) => {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
+        // "YYYY-MM-DD" is parsed as UTC midnight, so format it in UTC too.
+        // Otherwise readers west of UTC see the previous day and the
+        // statically generated HTML fails to hydrate.
+        timeZone: 'UTC',
       }),
     [post.publishedAt]
   );
